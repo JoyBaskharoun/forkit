@@ -1,0 +1,6 @@
+[
+  { "id": "vegetarian", "label": "Vegetarian", "icon": "🥕", "color": "teal" },
+  { "id": "vegan", "label": "Vegan", "icon": "🌱", "color": "teal" },
+  { "id": "meat", "label": "Meat & poultry", "icon": "🍗", "color": "coral" },
+  { "id": "seafood", "label": "Seafood", "icon": "🦐", "color": "amber" }
+]

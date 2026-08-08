@@ -1,0 +1,9 @@
+[
+  { "id": "egyptian", "label": "Egyptian", "icon": "🧆", "color": "amber" },
+  { "id": "italian", "label": "Italian", "icon": "🍝", "color": "coral" },
+  { "id": "american", "label": "American", "icon": "🍟", "color": "pink" },
+  { "id": "east-asian", "label": "East Asian", "icon": "🥢", "color": "teal" },
+  { "id": "south-asian", "label": "South Asian", "icon": "🍛", "color": "amber" },
+  { "id": "mexican", "label": "Mexican", "icon": "🌮", "color": "coral" },
+  { "id": "mediterranean", "label": "Mediterranean", "icon": "🫒", "color": "teal" }
+]

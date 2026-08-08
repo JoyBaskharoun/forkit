@@ -1,0 +1,14 @@
+[
+  { "id": "pizza", "label": "Pizza", "icon": "🍕", "color": "coral" },
+  { "id": "sandwiches", "label": "Sandwiches", "icon": "🥪", "color": "amber" },
+  { "id": "burgers", "label": "Burgers", "icon": "🍔", "color": "pink" },
+  { "id": "rice-grains", "label": "Rice & grains", "icon": "🍚", "color": "teal" },
+  { "id": "noodles-pasta", "label": "Noodles & pasta", "icon": "🍜", "color": "coral" },
+  { "id": "pies-pastries", "label": "Pies & pastries", "icon": "🥧", "color": "amber" },
+  { "id": "grilled-bbq", "label": "Grilled & BBQ", "icon": "🍢", "color": "coral" },
+  { "id": "soup", "label": "Soup", "icon": "🥣", "color": "teal" },
+  { "id": "salads", "label": "Salads", "icon": "🥗", "color": "teal" },
+  { "id": "breakfast", "label": "Breakfast", "icon": "🍳", "color": "amber" },
+  { "id": "seafood", "label": "Seafood", "icon": "🦐", "color": "teal" },
+  { "id": "dessert", "label": "Dessert", "icon": "🍰", "color": "pink" }
+]
