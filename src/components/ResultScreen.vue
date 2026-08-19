@@ -2,6 +2,8 @@
 import { computed, ref } from 'vue'
 import { useFlowStore } from '../stores/flow'
 import { usePointsStore } from '../stores/points'
+import { useStatsStore } from '../stores/stats'
+import { useBadgesStore } from '../stores/badges'
 import { sfx } from '../utils/sfx'
 import genres from '../data/genres.json'
 import cuisines from '../data/cuisines.json'
@@ -9,6 +11,8 @@ import diets from '../data/diets.json'
 
 const flow = useFlowStore()
 const points = usePointsStore()
+const stats = useStatsStore()
+const badges = useBadgesStore()
 
 const SOURCES = { genre: genres, cuisine: cuisines, diet: diets }
 
@@ -49,6 +53,46 @@ const meta = computed(() => {
   ].join('  ·  ')
 })
 
+// "find it near me" — a plain outbound maps search, no location permission
+// needed since Maps handles that itself once opened.
+const mapsUrl = computed(() => {
+  const d = flow.currentDish
+  if (!d) return null
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.name} restaurant`)}`
+})
+
+const shareState = ref('idle') // idle | copied | unsupported
+
+async function shareResult() {
+  const d = flow.currentDish
+  if (!d) return
+  const text = `Forkit picked ${d.name} for me. What's it picking for you?`
+  const url = typeof window !== 'undefined' ? window.location.origin : ''
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'Forkit', text, url })
+    } catch (e) {
+      // user backed out of the native share sheet — not an error
+    }
+    return
+  }
+
+  if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`)
+      shareState.value = 'copied'
+      setTimeout(() => { shareState.value = 'idle' }, 1800)
+      return
+    } catch (e) {
+      // fall through to unsupported
+    }
+  }
+
+  shareState.value = 'unsupported'
+  setTimeout(() => { shareState.value = 'idle' }, 1800)
+}
+
 const celebrate = ref(false)
 const celebrateText = ref('')
 const celebrateSub = ref('')
@@ -67,6 +111,12 @@ const confetti = CONFETTI_ICONS.concat(CONFETTI_ICONS).slice(0, 18).map((icon, i
 
 function keepIt() {
   const result = points.completePick()
+  stats.recordKeep(flow.currentDish)
+  badges.checkAndUnlock({
+    totalPicks: points.totalPicks,
+    streak: points.streak,
+    cuisinesTried: stats.keptCuisines.length
+  })
   sfx.win()
   celebrateText.value = CELEBRATE[Math.floor(Math.random() * CELEBRATE.length)]
   celebrateSub.value = result.leveledUp
@@ -75,6 +125,7 @@ function keepIt() {
   celebrate.value = true
   setTimeout(() => {
     celebrate.value = false
+    badges.clearJustUnlocked()
     setTimeout(() => flow.goHome(), 350)
   }, 2600)
 }
@@ -120,6 +171,16 @@ function keepIt() {
         <button class="btn btn--primary" type="button" @click="keepIt">yes chef (+5) 🍴</button>
       </div>
 
+      <div class="share-row">
+        <button class="btn btn--share" type="button" @click="shareResult">
+          <span aria-hidden="true">{{ shareState === 'copied' ? '✅' : '📤' }}</span>
+          {{ shareState === 'copied' ? 'copied — go paste it' : shareState === 'unsupported' ? "couldn't share, sorry" : 'share the verdict' }}
+        </button>
+        <a v-if="mapsUrl" class="btn btn--share" :href="mapsUrl" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">📍</span> find it near me
+        </a>
+      </div>
+
       <div class="links">
         <button class="link" type="button" @click="flow.backToPicking">edit the questions</button>
         <button class="link" type="button" @click="flow.goHome">start over</button>
@@ -158,6 +219,10 @@ function keepIt() {
             <span class="celebrate-icon" aria-hidden="true">🙌</span>
             <p class="celebrate-text">{{ celebrateText }}</p>
             <p class="celebrate-sub">+5 points · {{ celebrateSub }}</p>
+            <p v-if="badges.justUnlocked" class="celebrate-badge">
+              <span aria-hidden="true">{{ badges.justUnlocked.icon }}</span>
+              new badge: {{ badges.justUnlocked.label }}
+            </p>
           </div>
         </div>
       </Transition>
@@ -339,9 +404,41 @@ function keepIt() {
 
 .btn--primary:hover { transform: translateY(-3px); }
 
+.share-row {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn--share {
+  flex: 1 1 160px;
+  padding: 11px 14px;
+  border: 2px solid var(--line);
+  background: var(--cream);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: none;
+  text-align: center;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.btn--share:hover {
+  border-color: var(--coral-600);
+  color: var(--coral-800);
+  transform: translateY(-2px);
+}
+
 .links {
   margin-top: 14px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 18px;
 }
@@ -435,6 +532,16 @@ function keepIt() {
   font-size: 12px;
   color: var(--coral-600);
   margin-top: 10px;
+}
+
+.celebrate-badge {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--line);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--amber-900);
 }
 
 .pop-enter-active { transition: opacity 0.25s ease; }

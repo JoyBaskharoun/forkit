@@ -39,10 +39,29 @@ export default defineConfig({
             type: 'image/png',
             purpose: 'maskable'
           }
+        ],
+        // Long-press the installed icon for quick actions — the closest thing
+        // pure web tech offers to a home-screen widget. Android/desktop Chrome
+        // only; unsupported platforms (iOS Safari) just ignore this member.
+        shortcuts: [
+          {
+            name: 'Surprise me',
+            short_name: 'Surprise',
+            description: 'Skip the questions, roll immediately',
+            url: '/?action=surprise',
+            icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }]
+          },
+          {
+            name: 'Ask me 3 things',
+            short_name: 'Ask me',
+            description: 'Jump straight to the picker',
+            url: '/?action=pick',
+            icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }]
+          }
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}']
+        globPatterns: ['**/*.{js,css,html,svg,png,json,woff,woff2}']
       }
     })
   ]

@@ -1,17 +1,38 @@
 <script setup>
+import { onMounted, onBeforeUnmount, ref } from 'vue'
+
 defineProps({
   message: { type: String, default: 'consulting the food gods...' }
+})
+
+const mark = ref(null)
+let anim = null
+
+onMounted(async () => {
+  const [{ default: lottie }, { default: mushroomBros }] = await Promise.all([
+    import('lottie-web/build/player/lottie_light'),
+    import('../assets/mushroom-bros.json')
+  ])
+  if (!mark.value) return // unmounted before the chunk arrived
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  anim = lottie.loadAnimation({
+    container: mark.value,
+    renderer: 'svg',
+    loop: true,
+    autoplay: !reducedMotion,
+    animationData: mushroomBros
+  })
+  if (reducedMotion) anim.goToAndStop(Math.floor(mushroomBros.op / 2), true)
+})
+
+onBeforeUnmount(() => {
+  anim?.destroy()
 })
 </script>
 
 <template>
   <div class="loading-screen" role="status" aria-live="polite">
-    <div class="loading-mark" aria-hidden="true">🍴</div>
-    <div class="loading-dots" aria-hidden="true">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+    <div ref="mark" class="loading-mark" aria-hidden="true"></div>
     <p class="loading-message">{{ message }}</p>
     <span class="sr-only">Loading, please wait.</span>
   </div>
@@ -24,56 +45,14 @@ defineProps({
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 18px;
   padding: 32px;
   text-align: center;
 }
 
 .loading-mark {
-  font-size: 56px;
-  line-height: 1;
-  animation: loading-wobble 1.1s ease-in-out infinite;
-}
-
-@keyframes loading-wobble {
-  0%, 100% {
-    transform: rotate(-14deg) scale(1);
-  }
-  50% {
-    transform: rotate(14deg) scale(1.1);
-  }
-}
-
-.loading-dots {
-  display: flex;
-  gap: 6px;
-}
-
-.loading-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--coral-600);
-  animation: loading-bounce 1s ease-in-out infinite;
-}
-
-.loading-dots span:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.loading-dots span:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-@keyframes loading-bounce {
-  0%, 80%, 100% {
-    transform: translateY(0);
-    opacity: 0.5;
-  }
-  40% {
-    transform: translateY(-7px);
-    opacity: 1;
-  }
+  width: clamp(150px, 46vw, 210px);
+  height: clamp(150px, 46vw, 210px);
 }
 
 .loading-message {

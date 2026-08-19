@@ -1,12 +1,15 @@
 <script setup>
+import { ref } from 'vue'
 import { useFlowStore } from '../stores/flow'
 import { usePointsStore } from '../stores/points'
 import { usePwaStore } from '../stores/pwa'
 import { soundOn, toggleSound } from '../utils/sfx'
+import BadgesModal from './BadgesModal.vue'
 
 const flow = useFlowStore()
 const points = usePointsStore()
 const pwa = usePwaStore()
+const showBadges = ref(false)
 </script>
 
 <template>
@@ -28,11 +31,11 @@ const pwa = usePwaStore()
         <span class="sr-only">{{ soundOn ? 'turn sound off' : 'turn sound on' }}</span>
       </button>
 
-      <span class="points" role="status">
+      <button class="points" type="button" @click="showBadges = true">
         <span aria-hidden="true">⭐ {{ points.points }}</span>
         <span class="points-lvl" aria-hidden="true">lvl {{ points.level }}</span>
-        <span class="sr-only">{{ points.points }} points, level {{ points.level }}</span>
-      </span>
+        <span class="sr-only">{{ points.points }} points, level {{ points.level }}. View badges.</span>
+      </button>
 
       <div v-if="pwa.showInstallButton" class="install-wrap">
         <button class="install-btn" type="button" @click="pwa.promptInstall">
@@ -49,14 +52,14 @@ const pwa = usePwaStore()
           <span>Install</span>
         </button>
 
-        <div v-if="pwa.showIosHint" class="ios-hint" role="dialog" aria-label="Install instructions">
-          <button class="ios-hint-close" type="button" aria-label="close" @click="pwa.dismissIosHint">×</button>
-          <p>
-            Tap <strong>Share</strong> then <strong>Add to Home Screen</strong>.
-          </p>
+        <div v-if="pwa.showInstallHint" class="install-hint" role="dialog" aria-label="Install instructions">
+          <button class="install-hint-close" type="button" aria-label="close" @click="pwa.dismissInstallHint">×</button>
+          <p>{{ pwa.installHintText }}</p>
         </div>
       </div>
     </div>
+
+    <BadgesModal v-if="showBadges" @close="showBadges = false" />
   </header>
 </template>
 
@@ -146,7 +149,7 @@ const pwa = usePwaStore()
 
 .install-icon { width: 13px; height: 13px; flex-shrink: 0; }
 
-.ios-hint {
+.install-hint {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
@@ -161,9 +164,9 @@ const pwa = usePwaStore()
   z-index: 10;
 }
 
-.ios-hint p { line-height: 1.5; }
+.install-hint p { line-height: 1.5; }
 
-.ios-hint-close {
+.install-hint-close {
   position: absolute;
   top: 6px;
   right: 8px;

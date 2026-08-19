@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { getPool, pickRandom } from '../utils/pickDish'
+import { getPool, pickRandom, mealTimeWeight } from '../utils/pickDish'
 import { useProfileStore } from './profile'
 import { useStatsStore } from './stats'
 import { sfx, cancelAll } from '../utils/sfx'
@@ -24,6 +24,9 @@ export const useFlowStore = defineStore('flow', {
     // the filter set the CURRENT reveal was rolled against. Reroll rolls against
     // locked filters only, but filters/locked stay intact so the chips survive.
     rollFilters: { genre: null, cuisine: null, diet: null },
+    // Last few dish ids shown, most recent first — steers rerolls away from
+    // immediate repeats without ever narrowing the pool to zero.
+    recentIds: [],
     timers: []
   }),
 
@@ -114,7 +117,8 @@ export const useFlowStore = defineStore('flow', {
       this.clearPending()
       this.rollFilters = filters
       this.pool = getPool(filters)
-      this.currentDish = pickRandom(this.pool, this.currentDish?.id)
+      const excludeIds = this.currentDish ? [this.currentDish.id, ...this.recentIds] : this.recentIds
+      this.currentDish = pickRandom(this.pool, excludeIds, mealTimeWeight)
       this.reelStops = 0
 
       if (!this.currentDish) {
@@ -123,6 +127,7 @@ export const useFlowStore = defineStore('flow', {
         return
       }
 
+      this.recentIds = [this.currentDish.id, ...this.recentIds].slice(0, 3)
       this.screen = 'rolling'
       ;[180, 480, 820, 1180].forEach((t) => this.after(t, () => sfx.tick()))
       ;[560, 980, 1400].forEach((t, i) => this.after(t, () => {

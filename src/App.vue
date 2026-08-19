@@ -16,11 +16,24 @@ const points = usePointsStore()
 const pwa = usePwaStore()
 const booting = ref(true)
 
+// Fired by the manifest's home-screen-icon shortcuts ("Surprise me" /
+// "Ask me 3 things") — they land on /?action=... instead of a plain launch.
+function consumeShortcutAction() {
+  const action = new URLSearchParams(window.location.search).get('action')
+  if (!action) return
+  window.history.replaceState({}, '', window.location.pathname)
+  if (action === 'surprise') flow.surpriseMe()
+  else if (action === 'pick') flow.goPick()
+}
+
 onMounted(() => {
   points.checkDailyOpen()
   pwa.init()
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  setTimeout(() => { booting.value = false }, prefersReducedMotion ? 0 : 1100)
+  setTimeout(() => {
+    booting.value = false
+    consumeShortcutAction()
+  }, prefersReducedMotion ? 0 : 1100)
 })
 </script>
 

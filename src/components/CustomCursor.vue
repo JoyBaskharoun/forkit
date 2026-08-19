@@ -65,14 +65,19 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div
-    v-if="active"
-    ref="cursor"
-    class="custom-cursor"
-    :class="{ 'custom-cursor--click': clicking }"
-    aria-hidden="true"
-  >
-    <svg width="32" height="32" viewBox="0 0 32 32">
+  <!-- Teleported to body so it isn't trapped inside #app's stacking context
+       (position: relative + z-index: 1 there makes #app its own stacking
+       context — this z-index: 9999 would only win fights inside it). Modals
+       and overlays elsewhere Teleport to body too, so this has to match. -->
+  <Teleport to="body">
+    <div
+      v-if="active"
+      ref="cursor"
+      class="custom-cursor"
+      :class="{ 'custom-cursor--click': clicking }"
+      aria-hidden="true"
+    >
+      <svg width="32" height="32" viewBox="0 0 32 32">
       <g transform="translate(8.5 8.5) rotate(180 7.5 7.5)">
         <path
           fill-rule="evenodd"
@@ -81,8 +86,9 @@ onBeforeUnmount(() => {
           fill="#4A1B0C"
         />
       </g>
-    </svg>
-  </div>
+      </svg>
+    </div>
+  </Teleport>
 </template>
 
 <style scoped>

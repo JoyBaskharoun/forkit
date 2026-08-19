@@ -174,8 +174,12 @@ h1, h2, h3 { font-family: var(--font-display); }
 /* --- global keyframes (screens share these) ------------------------------- */
 
 @keyframes fk-float {
-  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-  50% { transform: translateY(-11px) rotate(var(--r, 0deg)); }
+  0%, 100% {
+    transform: translateY(0) rotate(calc(var(--r, 0deg) + var(--scroll-spin, 0deg))) scale(var(--scroll-scale, 1));
+  }
+  50% {
+    transform: translateY(-11px) rotate(calc(var(--r, 0deg) + var(--scroll-spin, 0deg))) scale(var(--scroll-scale, 1));
+  }
 }
 
 @keyframes fk-wobble {

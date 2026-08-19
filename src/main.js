@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
+import { inject } from '@vercel/analytics'
 import App from './App.vue'
 
 // Display font — bold, blocky, does the heavy lifting on headlines/brand moments.
@@ -17,5 +18,10 @@ import '@fontsource/space-mono/400.css'
 import '@fontsource/space-mono/700.css'
 
 import './style.css'
+
+// Framework-agnostic import (not @vercel/analytics/vue) since Forkit has no
+// vue-router — that entry expects one. Only reports anything once deployed
+// on Vercel; logs to console instead of sending in local dev.
+inject()
 
 createApp(App).use(createPinia()).mount('#app')

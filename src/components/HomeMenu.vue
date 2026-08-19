@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 const emit = defineEmits(['surprise', 'pick'])
 
@@ -25,6 +25,50 @@ const stickers = [
   { icon: '🍰', color: 'pink', cls: 's4' },
   { icon: '🌱', color: 'amber-soft', cls: 's5' }
 ]
+
+// Scrolling the page still scrolls the page (important on short screens,
+// where the home page can genuinely run taller than the viewport). Only
+// scrolling *over the sticker cloud itself* gets hijacked into a breathing
+// wave through the stickers — each one rides the same wave at its own phase,
+// so it ripples across them rather than pulsing all five in flat unison.
+// The listener lives on the sticker-field element (display: none below
+// 1080px), so it's naturally a no-op on mobile — nothing extra to gate.
+const stickerT = ref(0)
+const stickerField = ref(null)
+let pendingDelta = 0
+let rafId = null
+let reducedMotionMQ = null
+
+function stickerStyle(i) {
+  const wave = Math.sin(stickerT.value + i * 0.55)
+  const scale = 0.74 + 0.5 * (wave * 0.5 + 0.5)
+  return {
+    '--scroll-scale': scale.toFixed(3),
+    '--scroll-spin': `${(wave * 12).toFixed(1)}deg`
+  }
+}
+
+function onWheel(e) {
+  if (reducedMotionMQ?.matches) return // let it scroll like normal
+  e.preventDefault()
+  pendingDelta += e.deltaY
+  if (rafId) return
+  rafId = requestAnimationFrame(() => {
+    stickerT.value += pendingDelta * 0.0016
+    pendingDelta = 0
+    rafId = null
+  })
+}
+
+onMounted(() => {
+  reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)')
+  stickerField.value?.addEventListener('wheel', onWheel, { passive: false })
+})
+
+onBeforeUnmount(() => {
+  stickerField.value?.removeEventListener('wheel', onWheel)
+  if (rafId) cancelAnimationFrame(rafId)
+})
 </script>
 
 <template>
@@ -56,12 +100,13 @@ const stickers = [
       </div>
     </div>
 
-    <div class="sticker-field" aria-hidden="true">
+    <div class="sticker-field" aria-hidden="true" ref="stickerField">
       <span
-        v-for="s in stickers"
+        v-for="(s, i) in stickers"
         :key="s.cls"
         class="sticker"
         :class="[s.cls, `sticker--${s.color}`]"
+        :style="stickerStyle(i)"
       >{{ s.icon }}</span>
       <span class="note field-note">all real. all edible. probably.</span>
     </div>
@@ -76,6 +121,15 @@ const stickers = [
   justify-content: center;
   gap: 26px;
   animation: fk-pageturn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* The rotated cards/note (transform + box-shadow) paint a few px past their
+     own layout box — pure ink overflow, but Chromium/WebKit still count it
+     toward the page's scrollable area, which was showing up as a phantom
+     vertical scrollbar. Nothing here is meant to bleed past .home, so clip it.
+     The small block padding is a buffer so rotated edge elements (the kicker
+     up top, the nudge note / stickers down low) have room to paint their tilt
+     without the clip catching their corners. */
+  padding-block: 8px;
+  overflow: hidden;
 }
 
 .home-copy { min-width: 0; }
@@ -98,7 +152,7 @@ const stickers = [
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(36px, 9vw, 56px);
-  line-height: 0.94;
+  line-height: 1.08;
   letter-spacing: -0.035em;
   color: var(--coral-900);
   white-space: pre-line;
@@ -195,7 +249,7 @@ const stickers = [
   border: 3px solid var(--coral-900);
   box-shadow: 0 0 0 5px var(--cream), 0 10px 18px rgba(74, 27, 12, 0.14);
   animation: fk-float 5s ease-in-out infinite;
-  transform: rotate(var(--r));
+  transform: rotate(calc(var(--r) + var(--scroll-spin, 0deg))) scale(var(--scroll-scale, 1));
 }
 
 .sticker--coral { background: var(--coral-100); }
