@@ -1,47 +1,931 @@
 [
-  { "id": "pepperoni-pizza", "name": "Pepperoni pizza", "genre": "pizza", "cuisine": "italian", "diet": ["meat"], "spice": 1, "price": 2, "icon": "🍕" },
-  { "id": "margherita-pizza", "name": "Margherita pizza", "genre": "pizza", "cuisine": "italian", "diet": ["vegetarian"], "spice": 0, "price": 2, "icon": "🍕" },
-  { "id": "koshary", "name": "Koshary", "genre": "rice-grains", "cuisine": "egyptian", "diet": ["vegan", "vegetarian"], "spice": 1, "price": 1, "icon": "🍚" },
-  { "id": "falafel-wrap", "name": "Falafel wrap", "genre": "sandwiches", "cuisine": "mediterranean", "diet": ["vegan", "vegetarian"], "spice": 1, "price": 1, "icon": "🥙" },
-  { "id": "shawarma-sandwich", "name": "Shawarma sandwich", "genre": "sandwiches", "cuisine": "mediterranean", "diet": ["meat"], "spice": 1, "price": 2, "icon": "🌯" },
-  { "id": "cheeseburger", "name": "Classic cheeseburger", "genre": "burgers", "cuisine": "american", "diet": ["meat"], "spice": 0, "price": 2, "icon": "🍔" },
-  { "id": "spicy-chicken-burger", "name": "Spicy chicken burger", "genre": "burgers", "cuisine": "american", "diet": ["meat"], "spice": 2, "price": 2, "icon": "🍔" },
-  { "id": "fattah", "name": "Fattah", "genre": "rice-grains", "cuisine": "egyptian", "diet": ["meat"], "spice": 1, "price": 2, "icon": "🍚" },
-  { "id": "molokhia", "name": "Molokhia with rice", "genre": "soup", "cuisine": "egyptian", "diet": ["meat"], "spice": 0, "price": 2, "icon": "🥣" },
-  { "id": "ramen", "name": "Ramen", "genre": "noodles-pasta", "cuisine": "east-asian", "diet": ["meat"], "spice": 1, "price": 2, "icon": "🍜" },
-  { "id": "pad-thai", "name": "Pad thai", "genre": "noodles-pasta", "cuisine": "east-asian", "diet": ["meat"], "spice": 1, "price": 2, "icon": "🍜" },
-  { "id": "california-roll", "name": "California roll", "genre": "seafood", "cuisine": "east-asian", "diet": ["seafood"], "spice": 0, "price": 3, "icon": "🍣" },
-  { "id": "kofta", "name": "Grilled kofta", "genre": "grilled-bbq", "cuisine": "mediterranean", "diet": ["meat"], "spice": 1, "price": 2, "icon": "🍢" },
-  { "id": "mixed-grill", "name": "Mixed grill platter", "genre": "grilled-bbq", "cuisine": "mediterranean", "diet": ["meat"], "spice": 1, "price": 3, "icon": "🍢" },
-  { "id": "fattoush", "name": "Fattoush salad", "genre": "salads", "cuisine": "mediterranean", "diet": ["vegetarian"], "spice": 0, "price": 1, "icon": "🥗" },
-  { "id": "caesar-salad", "name": "Caesar salad", "genre": "salads", "cuisine": "american", "diet": ["meat"], "spice": 0, "price": 2, "icon": "🥗" },
-  { "id": "greek-salad", "name": "Greek salad", "genre": "salads", "cuisine": "mediterranean", "diet": ["vegetarian"], "spice": 0, "price": 1, "icon": "🥗" },
-  { "id": "shawarma-bowl", "name": "Chicken shawarma bowl", "genre": "rice-grains", "cuisine": "mediterranean", "diet": ["meat"], "spice": 1, "price": 2, "icon": "🍚" },
-  { "id": "butter-chicken", "name": "Butter chicken with rice", "genre": "rice-grains", "cuisine": "south-asian", "diet": ["meat"], "spice": 2, "price": 2, "icon": "🍛" },
-  { "id": "chana-masala", "name": "Chana masala", "genre": "rice-grains", "cuisine": "south-asian", "diet": ["vegan", "vegetarian"], "spice": 2, "price": 1, "icon": "🍛" },
-  { "id": "shrimp-tacos", "name": "Shrimp tacos", "genre": "sandwiches", "cuisine": "mexican", "diet": ["seafood"], "spice": 2, "price": 2, "icon": "🌮" },
-  { "id": "beef-tacos", "name": "Beef tacos", "genre": "sandwiches", "cuisine": "mexican", "diet": ["meat"], "spice": 2, "price": 2, "icon": "🌮" },
-  { "id": "spanakopita", "name": "Spanakopita", "genre": "pies-pastries", "cuisine": "mediterranean", "diet": ["vegetarian"], "spice": 0, "price": 1, "icon": "🥧" },
-  { "id": "feteer", "name": "Feteer meshaltet", "genre": "pies-pastries", "cuisine": "egyptian", "diet": ["vegetarian"], "spice": 0, "price": 1, "icon": "🥧" },
-  { "id": "chicken-pot-pie", "name": "Chicken pot pie", "genre": "pies-pastries", "cuisine": "american", "diet": ["meat"], "spice": 0, "price": 2, "icon": "🥧" },
-  { "id": "miso-soup", "name": "Miso soup", "genre": "soup", "cuisine": "east-asian", "diet": ["vegetarian"], "spice": 0, "price": 1, "icon": "🥣" },
-  { "id": "lentil-soup", "name": "Lentil soup", "genre": "soup", "cuisine": "egyptian", "diet": ["vegan", "vegetarian"], "spice": 0, "price": 1, "icon": "🥣" },
-  { "id": "shakshuka", "name": "Shakshuka", "genre": "breakfast", "cuisine": "egyptian", "diet": ["vegetarian"], "spice": 1, "price": 1, "icon": "🍳" },
-  { "id": "big-breakfast", "name": "Full breakfast plate", "genre": "breakfast", "cuisine": "american", "diet": ["meat"], "spice": 0, "price": 2, "icon": "🍳" },
-  { "id": "pancakes", "name": "Pancakes with syrup", "genre": "breakfast", "cuisine": "american", "diet": ["vegetarian"], "spice": 0, "price": 1, "icon": "🥞" },
-  { "id": "grilled-seabass", "name": "Grilled seabass", "genre": "seafood", "cuisine": "mediterranean", "diet": ["seafood"], "spice": 0, "price": 3, "icon": "🐟" },
-  { "id": "fish-and-chips", "name": "Fish and chips", "genre": "seafood", "cuisine": "american", "diet": ["seafood"], "spice": 0, "price": 2, "icon": "🐟" },
-  { "id": "baklava", "name": "Baklava", "genre": "dessert", "cuisine": "mediterranean", "diet": ["vegetarian"], "spice": 0, "price": 1, "icon": "🍰" },
-  { "id": "basbousa", "name": "Basbousa", "genre": "dessert", "cuisine": "egyptian", "diet": ["vegetarian"], "spice": 0, "price": 1, "icon": "🍰" },
-  { "id": "tiramisu", "name": "Tiramisu", "genre": "dessert", "cuisine": "italian", "diet": ["vegetarian"], "spice": 0, "price": 2, "icon": "🍰" },
-  { "id": "kunafa", "name": "Kunafa", "genre": "dessert", "cuisine": "mediterranean", "diet": ["vegetarian"], "spice": 0, "price": 1, "icon": "🍰" },
-  { "id": "veggie-burger", "name": "Veggie burger", "genre": "burgers", "cuisine": "american", "diet": ["vegan", "vegetarian"], "spice": 0, "price": 2, "icon": "🍔" },
-  { "id": "halloumi-burger", "name": "Halloumi burger", "genre": "burgers", "cuisine": "mediterranean", "diet": ["vegetarian"], "spice": 0, "price": 2, "icon": "🍔" },
-  { "id": "vegan-veggie-pizza", "name": "Loaded veggie pizza", "genre": "pizza", "cuisine": "italian", "diet": ["vegan", "vegetarian"], "spice": 0, "price": 2, "icon": "🍕" },
-  { "id": "vegetable-pad-thai", "name": "Vegetable pad thai", "genre": "noodles-pasta", "cuisine": "east-asian", "diet": ["vegan", "vegetarian"], "spice": 1, "price": 2, "icon": "🍜" },
-  { "id": "veggie-skewers", "name": "Grilled vegetable skewers", "genre": "grilled-bbq", "cuisine": "mediterranean", "diet": ["vegan", "vegetarian"], "spice": 0, "price": 1, "icon": "🍢" },
-  { "id": "ful-medames", "name": "Ful medames", "genre": "breakfast", "cuisine": "egyptian", "diet": ["vegan", "vegetarian"], "spice": 1, "price": 1, "icon": "🫘" },
-  { "id": "vegetable-sambousek", "name": "Vegetable sambousek", "genre": "pies-pastries", "cuisine": "egyptian", "diet": ["vegan", "vegetarian"], "spice": 0, "price": 1, "icon": "🥟" },
-  { "id": "tabbouleh", "name": "Tabbouleh", "genre": "salads", "cuisine": "mediterranean", "diet": ["vegan", "vegetarian"], "spice": 0, "price": 1, "icon": "🥗" },
-  { "id": "stuffed-dates", "name": "Stuffed dates", "genre": "dessert", "cuisine": "mediterranean", "diet": ["vegan", "vegetarian"], "spice": 0, "price": 1, "icon": "🌰" }
+  {
+    "id": "pepperoni-pizza",
+    "name": "Pepperoni pizza",
+    "genre": "pizza",
+    "cuisine": "italian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍕"
+  },
+  {
+    "id": "margherita-pizza",
+    "name": "Margherita pizza",
+    "genre": "pizza",
+    "cuisine": "italian",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍕"
+  },
+  {
+    "id": "koshary",
+    "name": "Koshary",
+    "genre": "rice-grains",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 1,
+    "price": 1,
+    "icon": "🍚"
+  },
+  {
+    "id": "falafel-wrap",
+    "name": "Falafel wrap",
+    "genre": "sandwiches",
+    "cuisine": "mediterranean",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 1,
+    "price": 1,
+    "icon": "🥙"
+  },
+  {
+    "id": "shawarma-sandwich",
+    "name": "Shawarma sandwich",
+    "genre": "sandwiches",
+    "cuisine": "mediterranean",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🌯"
+  },
+  {
+    "id": "cheeseburger",
+    "name": "Classic cheeseburger",
+    "genre": "burgers",
+    "cuisine": "american",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍔"
+  },
+  {
+    "id": "spicy-chicken-burger",
+    "name": "Spicy chicken burger",
+    "genre": "burgers",
+    "cuisine": "american",
+    "diet": [
+      "meat"
+    ],
+    "spice": 2,
+    "price": 2,
+    "icon": "🍔"
+  },
+  {
+    "id": "fattah",
+    "name": "Fattah",
+    "genre": "rice-grains",
+    "cuisine": "egyptian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍚"
+  },
+  {
+    "id": "molokhia",
+    "name": "Molokhia with rice",
+    "genre": "soup",
+    "cuisine": "egyptian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🥣"
+  },
+  {
+    "id": "ramen",
+    "name": "Ramen",
+    "genre": "noodles-pasta",
+    "cuisine": "east-asian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍜"
+  },
+  {
+    "id": "pad-thai",
+    "name": "Pad thai",
+    "genre": "noodles-pasta",
+    "cuisine": "east-asian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍜"
+  },
+  {
+    "id": "kofta",
+    "name": "Grilled kofta",
+    "genre": "grilled-bbq",
+    "cuisine": "mediterranean",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍢"
+  },
+  {
+    "id": "mixed-grill",
+    "name": "Mixed grill platter",
+    "genre": "grilled-bbq",
+    "cuisine": "mediterranean",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 3,
+    "icon": "🍢"
+  },
+  {
+    "id": "fattoush",
+    "name": "Fattoush salad",
+    "genre": "salads",
+    "cuisine": "mediterranean",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥗"
+  },
+  {
+    "id": "caesar-salad",
+    "name": "Caesar salad",
+    "genre": "salads",
+    "cuisine": "american",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🥗"
+  },
+  {
+    "id": "greek-salad",
+    "name": "Greek salad",
+    "genre": "salads",
+    "cuisine": "mediterranean",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥗"
+  },
+  {
+    "id": "shawarma-bowl",
+    "name": "Chicken shawarma bowl",
+    "genre": "rice-grains",
+    "cuisine": "mediterranean",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍚"
+  },
+  {
+    "id": "butter-chicken",
+    "name": "Butter chicken with rice",
+    "genre": "rice-grains",
+    "cuisine": "south-asian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 2,
+    "price": 2,
+    "icon": "🍛"
+  },
+  {
+    "id": "chana-masala",
+    "name": "Chana masala",
+    "genre": "rice-grains",
+    "cuisine": "south-asian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 2,
+    "price": 1,
+    "icon": "🍛"
+  },
+  {
+    "id": "shrimp-tacos",
+    "name": "Shrimp tacos",
+    "genre": "sandwiches",
+    "cuisine": "mexican",
+    "diet": [
+      "seafood"
+    ],
+    "spice": 2,
+    "price": 2,
+    "icon": "🌮"
+  },
+  {
+    "id": "beef-tacos",
+    "name": "Beef tacos",
+    "genre": "sandwiches",
+    "cuisine": "mexican",
+    "diet": [
+      "meat"
+    ],
+    "spice": 2,
+    "price": 2,
+    "icon": "🌮"
+  },
+  {
+    "id": "spanakopita",
+    "name": "Spanakopita",
+    "genre": "pies-pastries",
+    "cuisine": "mediterranean",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥧"
+  },
+  {
+    "id": "feteer",
+    "name": "Feteer meshaltet",
+    "genre": "pies-pastries",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥧"
+  },
+  {
+    "id": "chicken-pot-pie",
+    "name": "Chicken pot pie",
+    "genre": "pies-pastries",
+    "cuisine": "american",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🥧"
+  },
+  {
+    "id": "miso-soup",
+    "name": "Miso soup",
+    "genre": "soup",
+    "cuisine": "east-asian",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥣"
+  },
+  {
+    "id": "lentil-soup",
+    "name": "Lentil soup",
+    "genre": "soup",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥣"
+  },
+  {
+    "id": "shakshuka",
+    "name": "Shakshuka",
+    "genre": "breakfast",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 1,
+    "price": 1,
+    "icon": "🍳"
+  },
+  {
+    "id": "big-breakfast",
+    "name": "Full breakfast plate",
+    "genre": "breakfast",
+    "cuisine": "american",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍳"
+  },
+  {
+    "id": "pancakes",
+    "name": "Pancakes with syrup",
+    "genre": "breakfast",
+    "cuisine": "american",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥞"
+  },
+  {
+    "id": "grilled-seabass",
+    "name": "Grilled seabass",
+    "genre": "seafood",
+    "cuisine": "mediterranean",
+    "diet": [
+      "seafood"
+    ],
+    "spice": 0,
+    "price": 3,
+    "icon": "🐟"
+  },
+  {
+    "id": "fish-and-chips",
+    "name": "Fish and chips",
+    "genre": "seafood",
+    "cuisine": "american",
+    "diet": [
+      "seafood"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🐟"
+  },
+  {
+    "id": "baklava",
+    "name": "Baklava",
+    "genre": "dessert",
+    "cuisine": "mediterranean",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🍰"
+  },
+  {
+    "id": "basbousa",
+    "name": "Basbousa",
+    "genre": "dessert",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🍰"
+  },
+  {
+    "id": "tiramisu",
+    "name": "Tiramisu",
+    "genre": "dessert",
+    "cuisine": "italian",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍰"
+  },
+  {
+    "id": "kunafa",
+    "name": "Kunafa",
+    "genre": "dessert",
+    "cuisine": "mediterranean",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🍰"
+  },
+  {
+    "id": "veggie-burger",
+    "name": "Veggie burger",
+    "genre": "burgers",
+    "cuisine": "american",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍔"
+  },
+  {
+    "id": "halloumi-burger",
+    "name": "Halloumi burger",
+    "genre": "burgers",
+    "cuisine": "mediterranean",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍔"
+  },
+  {
+    "id": "vegan-veggie-pizza",
+    "name": "Loaded veggie pizza",
+    "genre": "pizza",
+    "cuisine": "italian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍕"
+  },
+  {
+    "id": "vegetable-pad-thai",
+    "name": "Vegetable pad thai",
+    "genre": "noodles-pasta",
+    "cuisine": "east-asian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍜"
+  },
+  {
+    "id": "veggie-skewers",
+    "name": "Grilled vegetable skewers",
+    "genre": "grilled-bbq",
+    "cuisine": "mediterranean",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🍢"
+  },
+  {
+    "id": "ful-medames",
+    "name": "Ful medames",
+    "genre": "breakfast",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 1,
+    "price": 1,
+    "icon": "🫘"
+  },
+  {
+    "id": "vegetable-sambousek",
+    "name": "Vegetable sambousek",
+    "genre": "pies-pastries",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥟"
+  },
+  {
+    "id": "tabbouleh",
+    "name": "Tabbouleh",
+    "genre": "salads",
+    "cuisine": "mediterranean",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥗"
+  },
+  {
+    "id": "stuffed-dates",
+    "name": "Stuffed dates",
+    "genre": "dessert",
+    "cuisine": "mediterranean",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🌰"
+  },
+  {
+    "id": "hawawshi",
+    "name": "Hawawshi",
+    "genre": "sandwiches",
+    "cuisine": "egyptian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 2,
+    "price": 1,
+    "icon": "🫓"
+  },
+  {
+    "id": "taameya-plate",
+    "name": "Ta'ameya plate",
+    "genre": "breakfast",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🧆"
+  },
+  {
+    "id": "mahshi",
+    "name": "Mahshi",
+    "genre": "rice-grains",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍆"
+  },
+  {
+    "id": "kebda-eskandarani",
+    "name": "Kebda eskandarani",
+    "genre": "sandwiches",
+    "cuisine": "egyptian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 2,
+    "price": 1,
+    "icon": "🌯"
+  },
+  {
+    "id": "sogo-sandwich",
+    "name": "Sogo' sandwich",
+    "genre": "sandwiches",
+    "cuisine": "egyptian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 1,
+    "icon": "🌭"
+  },
+  {
+    "id": "macarona-bechamel",
+    "name": "Macarona bechamel",
+    "genre": "noodles-pasta",
+    "cuisine": "egyptian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍝"
+  },
+  {
+    "id": "bamia",
+    "name": "Bamia with rice",
+    "genre": "soup",
+    "cuisine": "egyptian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🥘"
+  },
+  {
+    "id": "torly",
+    "name": "Torly",
+    "genre": "soup",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🥘"
+  },
+  {
+    "id": "sayadeya",
+    "name": "Sayadeya",
+    "genre": "seafood",
+    "cuisine": "egyptian",
+    "diet": [
+      "seafood"
+    ],
+    "spice": 1,
+    "price": 3,
+    "icon": "🐟"
+  },
+  {
+    "id": "hamam-mahshi",
+    "name": "Stuffed grilled pigeon",
+    "genre": "grilled-bbq",
+    "cuisine": "egyptian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 3,
+    "icon": "🍗"
+  },
+  {
+    "id": "shish-tawook",
+    "name": "Shish tawook",
+    "genre": "grilled-bbq",
+    "cuisine": "egyptian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍢"
+  },
+  {
+    "id": "roz-bel-laban",
+    "name": "Roz bel laban",
+    "genre": "dessert",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🍮"
+  },
+  {
+    "id": "om-ali",
+    "name": "Om ali",
+    "genre": "dessert",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥧"
+  },
+  {
+    "id": "kahk",
+    "name": "Kahk",
+    "genre": "dessert",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🍪"
+  },
+  {
+    "id": "balady-cheese",
+    "name": "Balady bread with cheese",
+    "genre": "breakfast",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🧀"
+  },
+  {
+    "id": "eggs-basturma",
+    "name": "Fried eggs with basturma",
+    "genre": "breakfast",
+    "cuisine": "egyptian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 1,
+    "icon": "🍳"
+  },
+  {
+    "id": "freekeh-soup",
+    "name": "Freekeh soup",
+    "genre": "soup",
+    "cuisine": "egyptian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥣"
+  },
+  {
+    "id": "chicken-fajita-pizza",
+    "name": "Chicken fajita pizza",
+    "genre": "pizza",
+    "cuisine": "italian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍕"
+  },
+  {
+    "id": "four-cheese-pizza",
+    "name": "Four cheese pizza",
+    "genre": "pizza",
+    "cuisine": "italian",
+    "diet": [
+      "vegetarian"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍕"
+  },
+  {
+    "id": "bbq-chicken-pizza",
+    "name": "BBQ chicken pizza",
+    "genre": "pizza",
+    "cuisine": "italian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍕"
+  },
+  {
+    "id": "meat-feast-pizza",
+    "name": "Meat feast pizza",
+    "genre": "pizza",
+    "cuisine": "italian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 3,
+    "icon": "🍕"
+  },
+  {
+    "id": "chicken-alfredo",
+    "name": "Chicken alfredo pasta",
+    "genre": "noodles-pasta",
+    "cuisine": "italian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍝"
+  },
+  {
+    "id": "penne-bolognese",
+    "name": "Penne bolognese",
+    "genre": "noodles-pasta",
+    "cuisine": "italian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍝"
+  },
+  {
+    "id": "penne-arrabiata",
+    "name": "Penne arrabiata",
+    "genre": "noodles-pasta",
+    "cuisine": "italian",
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "spice": 2,
+    "price": 2,
+    "icon": "🍝"
+  },
+  {
+    "id": "seafood-pasta",
+    "name": "Seafood pasta",
+    "genre": "noodles-pasta",
+    "cuisine": "italian",
+    "diet": [
+      "seafood"
+    ],
+    "spice": 1,
+    "price": 3,
+    "icon": "🍝"
+  },
+  {
+    "id": "crispy-chicken-burger",
+    "name": "Crispy chicken burger",
+    "genre": "burgers",
+    "cuisine": "american",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍔"
+  },
+  {
+    "id": "double-cheeseburger",
+    "name": "Double cheeseburger",
+    "genre": "burgers",
+    "cuisine": "american",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🍔"
+  },
+  {
+    "id": "broasted-chicken",
+    "name": "Broasted chicken",
+    "genre": "grilled-bbq",
+    "cuisine": "american",
+    "diet": [
+      "meat"
+    ],
+    "spice": 1,
+    "price": 2,
+    "icon": "🍗"
+  },
+  {
+    "id": "chicken-wings",
+    "name": "Chicken wings",
+    "genre": "grilled-bbq",
+    "cuisine": "american",
+    "diet": [
+      "meat"
+    ],
+    "spice": 2,
+    "price": 2,
+    "icon": "🍗"
+  },
+  {
+    "id": "hot-dog",
+    "name": "Hot dog",
+    "genre": "sandwiches",
+    "cuisine": "american",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🌭"
+  },
+  {
+    "id": "club-sandwich",
+    "name": "Club sandwich",
+    "genre": "sandwiches",
+    "cuisine": "american",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 2,
+    "icon": "🥪"
+  },
+  {
+    "id": "chicken-corn-soup",
+    "name": "Chicken corn soup",
+    "genre": "soup",
+    "cuisine": "east-asian",
+    "diet": [
+      "meat"
+    ],
+    "spice": 0,
+    "price": 1,
+    "icon": "🥣"
+  }
 ]

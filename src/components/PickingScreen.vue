@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useFlowStore } from '../stores/flow'
 import { useStatsStore } from '../stores/stats'
+import { useBlocklistStore } from '../stores/blocklist'
 import { getPool } from '../utils/pickDish'
 import genres from '../data/genres.json'
 import cuisines from '../data/cuisines.json'
@@ -10,6 +11,7 @@ import OptionCluster from './OptionCluster.vue'
 
 const flow = useFlowStore()
 const stats = useStatsStore()
+const blocklist = useBlocklistStore()
 
 const SOURCES = { genre: genres, cuisine: cuisines, diet: diets }
 
@@ -31,7 +33,7 @@ const options = computed(() => {
       ...opt,
       disabled:
         flow.filters[dimension] !== opt.id &&
-        getPool({ ...flow.filters, [dimension]: opt.id }).length === 0,
+        getPool({ ...flow.filters, [dimension]: opt.id }, blocklist.ids).length === 0,
       _count: stats.countFor(dimension, opt.id),
       _index: i
     }))

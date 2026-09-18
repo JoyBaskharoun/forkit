@@ -3,13 +3,18 @@ import { ref } from 'vue'
 import { useFlowStore } from '../stores/flow'
 import { usePointsStore } from '../stores/points'
 import { usePwaStore } from '../stores/pwa'
+import { useFavoritesStore } from '../stores/favorites'
 import { soundOn, toggleSound } from '../utils/sfx'
 import BadgesModal from './BadgesModal.vue'
+import FavoritesModal from './FavoritesModal.vue'
+import Icon from './Icon.vue'
 
 const flow = useFlowStore()
 const points = usePointsStore()
 const pwa = usePwaStore()
+const favorites = useFavoritesStore()
 const showBadges = ref(false)
+const showFavorites = ref(false)
 </script>
 
 <template>
@@ -21,35 +26,37 @@ const showBadges = ref(false)
     </h1>
     <div class="actions">
       <button
+        class="fav-btn"
+        type="button"
+        title="favorites"
+        @click="showFavorites = true"
+      >
+        <Icon name="heart" />
+        <span v-if="favorites.count" class="fav-count" aria-hidden="true">{{ favorites.count }}</span>
+        <span class="sr-only">View {{ favorites.count }} saved favorites.</span>
+      </button>
+
+      <button
         class="sound-btn"
         type="button"
         :aria-pressed="soundOn"
         :title="soundOn ? 'sound on' : 'sound off'"
         @click="toggleSound"
       >
-        <span aria-hidden="true">{{ soundOn ? '🔊' : '🔇' }}</span>
+        <Icon :name="soundOn ? 'volume-high' : 'volume-mute'" />
         <span class="sr-only">{{ soundOn ? 'turn sound off' : 'turn sound on' }}</span>
       </button>
 
       <button class="points" type="button" @click="showBadges = true">
-        <span aria-hidden="true">⭐ {{ points.points }}</span>
+        <span class="points-value" aria-hidden="true"><Icon name="star" /> {{ points.points }}</span>
         <span class="points-lvl" aria-hidden="true">lvl {{ points.level }}</span>
         <span class="sr-only">{{ points.points }} points, level {{ points.level }}. View badges.</span>
       </button>
 
       <div v-if="pwa.showInstallButton" class="install-wrap">
         <button class="install-btn" type="button" @click="pwa.promptInstall">
-          <svg class="install-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path
-              d="M8 1.5v8m0 0L4.5 6M8 9.5L11.5 6M2 11v1.5A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V11"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span>Install</span>
+          <Icon name="install" class="install-icon" />
+          <span class="install-label">Install</span>
         </button>
 
         <div v-if="pwa.showInstallHint" class="install-hint" role="dialog" aria-label="Install instructions">
@@ -60,10 +67,17 @@ const showBadges = ref(false)
     </div>
 
     <BadgesModal v-if="showBadges" @close="showBadges = false" />
+    <FavoritesModal v-if="showFavorites" @close="showFavorites = false" />
   </header>
 </template>
 
 <style scoped>
+.points-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
 .hud {
   display: flex;
   align-items: center;
@@ -106,6 +120,41 @@ const showBadges = ref(false)
 }
 
 .sound-btn:hover { background: var(--amber-50); transform: translateY(-1px); }
+
+.fav-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px solid var(--coral-900);
+  background: var(--cream);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.fav-btn:hover { background: var(--amber-50); transform: translateY(-1px); }
+
+.fav-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--coral-600);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--cream);
+}
 
 .points {
   display: flex;
@@ -173,6 +222,23 @@ const showBadges = ref(false)
   font-size: 16px;
   line-height: 1;
   color: var(--ink-soft);
+}
+
+/* Four buttons plus the wordmark is a lot for a narrow phone. Below 400px,
+   tighten every gap, drop the level text (still visible in the badges
+   modal), and collapse Install down to icon-only so it matches the other
+   round buttons instead of eating a third of the row. */
+@media (max-width: 399px) {
+  .hud { padding-left: 14px; padding-right: 14px; gap: 8px; }
+  .actions { gap: 6px; }
+  .points-lvl { display: none; }
+  .install-btn {
+    gap: 0;
+    padding: 8px;
+    width: 34px;
+    height: 34px;
+  }
+  .install-label { display: none; }
 }
 
 @media (min-width: 760px) {

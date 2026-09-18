@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { getPool, pickRandom, mealTimeWeight } from '../utils/pickDish'
 import { useProfileStore } from './profile'
 import { useStatsStore } from './stats'
+import { useBlocklistStore } from './blocklist'
 import { sfx, cancelAll } from '../utils/sfx'
 
 const DIMENSIONS = ['genre', 'cuisine', 'diet']
@@ -33,7 +34,7 @@ export const useFlowStore = defineStore('flow', {
   getters: {
     activeFilterKeys: (state) => DIMENSIONS.filter((k) => state.filters[k]),
     stepDimension: (state) => DIMENSIONS[state.step],
-    poolCount: (state) => getPool(state.filters).length
+    poolCount: (state) => getPool(state.filters, useBlocklistStore().ids).length
   },
 
   actions: {
@@ -61,7 +62,7 @@ export const useFlowStore = defineStore('flow', {
 
     toggleFilter(dimension, id) {
       const disabled = this.filters[dimension] !== id &&
-        getPool({ ...this.filters, [dimension]: id }).length === 0
+        getPool({ ...this.filters, [dimension]: id }, useBlocklistStore().ids).length === 0
       if (disabled) { sfx.nope(); return }
       sfx.tap()
       this.filters[dimension] = this.filters[dimension] === id ? null : id
@@ -116,7 +117,7 @@ export const useFlowStore = defineStore('flow', {
     roll(filters) {
       this.clearPending()
       this.rollFilters = filters
-      this.pool = getPool(filters)
+      this.pool = getPool(filters, useBlocklistStore().ids)
       const excludeIds = this.currentDish ? [this.currentDish.id, ...this.recentIds] : this.recentIds
       this.currentDish = pickRandom(this.pool, excludeIds, mealTimeWeight)
       this.reelStops = 0
@@ -135,6 +136,22 @@ export const useFlowStore = defineStore('flow', {
         this.reelStops = i + 1
       }))
       this.after(1900, () => { this.screen = 'result' })
+    },
+
+    // Replaying a saved favorite — no reel spin, no suspense, you already
+    // know what you're getting. Clears any active filters since a favorite
+    // isn't tied to the questions that originally surfaced it.
+    showDish(dish) {
+      if (!dish) return
+      this.clearPending()
+      sfx.tap()
+      this.filters = { genre: null, cuisine: null, diet: null }
+      this.locked = { genre: false, cuisine: false, diet: false }
+      this.rollFilters = { genre: null, cuisine: null, diet: null }
+      this.pool = [dish]
+      this.currentDish = dish
+      this.recentIds = [dish.id, ...this.recentIds].slice(0, 3)
+      this.screen = 'result'
     },
 
     backToPicking() {

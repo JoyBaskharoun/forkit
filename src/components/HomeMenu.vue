@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { dishes } from '../utils/pickDish'
 
 const emit = defineEmits(['surprise', 'pick'])
 
@@ -74,7 +75,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="home">
     <div class="home-copy">
-      <p class="kicker">45 dishes · 0 opinions of your own</p>
+      <p class="kicker">{{ dishes.length }} dishes · 0 opinions of your own</p>
       <h2 class="hero">{{ hero.line }}</h2>
       <p class="hero-sub">{{ hero.sub }}</p>
 

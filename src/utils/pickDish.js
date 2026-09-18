@@ -1,10 +1,15 @@
 import dishes from '../data/dishes.json'
 
-export function getPool(filters = {}) {
+// excludeDishIds: dishes to drop from the pool entirely (the blocklist) —
+// distinct from pickRandom's excludeIds below, which only steers rerolls
+// away from recent repeats without ever removing a dish from contention.
+export function getPool(filters = {}, excludeDishIds = []) {
+  const blocked = excludeDishIds.length ? new Set(excludeDishIds) : null
   return dishes.filter((d) => {
     if (filters.genre && d.genre !== filters.genre) return false
     if (filters.cuisine && d.cuisine !== filters.cuisine) return false
     if (filters.diet && !d.diet.includes(filters.diet)) return false
+    if (blocked && blocked.has(d.id)) return false
     return true
   })
 }

@@ -1,5 +1,6 @@
 <script setup>
 import { useBadgesStore } from '../stores/badges'
+import Icon from './Icon.vue'
 
 defineEmits(['close'])
 const badges = useBadgesStore()
@@ -22,7 +23,10 @@ const badges = useBadgesStore()
             class="badge"
             :class="{ 'badge--earned': b.earned }"
           >
-            <span class="badge-icon" aria-hidden="true">{{ b.earned ? b.icon : '🔒' }}</span>
+            <span class="badge-icon" aria-hidden="true">
+              <template v-if="b.earned">{{ b.icon }}</template>
+              <Icon v-else name="lock-closed" />
+            </span>
             <span class="badge-label">{{ b.label }}</span>
             <span class="badge-desc">{{ b.desc }}</span>
           </div>

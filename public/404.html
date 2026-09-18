@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFF8EC" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found — Forkit</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <style>
+      @font-face {
+        font-family: 'Unbounded';
+        font-weight: 900;
+        font-style: normal;
+        font-display: swap;
+        src: url('/fonts/unbounded-latin-900-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Nunito';
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+        src: url('/fonts/nunito-latin-400-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Nunito';
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+        src: url('/fonts/nunito-latin-700-normal.woff2') format('woff2');
+      }
+
+      :root {
+        --cream: #FFF8EC;
+        --ink: #4A1B0C;
+        --ink-soft: #8A6A55;
+        --line: #EAD9C4;
+        --coral-600: #D85A30;
+        --coral-900: #4A1B0C;
+        --amber-100: #FAC775;
+        --pink-100: #F4C0D1;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--cream);
+        color: var(--ink);
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+
+      body {
+        font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Same halftone dot texture as the app shell. */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image: radial-gradient(var(--ink) 1px, transparent 1px);
+        background-size: 10px 10px;
+        opacity: 0.085;
+        pointer-events: none;
+      }
+
+      .card {
+        position: relative;
+        width: 100%;
+        max-width: 460px;
+        background: #fff;
+        border: 4px solid var(--coral-900);
+        box-shadow: 10px 10px 0 var(--coral-900);
+        padding: 34px 28px 30px;
+        text-align: center;
+        transform: rotate(-1.2deg);
+      }
+
+      .tape {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        margin-left: -60px;
+        width: 120px;
+        height: 28px;
+        background: rgba(250, 199, 117, 0.9);
+        border-left: 1px dashed rgba(74, 27, 12, 0.32);
+        border-right: 1px dashed rgba(74, 27, 12, 0.32);
+        transform: rotate(-2deg);
+      }
+
+      .mark {
+        width: 96px;
+        height: 96px;
+        margin: 6px auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--amber-100);
+        border: 4px solid var(--coral-900);
+        border-radius: 50%;
+        box-shadow: 0 0 0 6px #fff, 6px 6px 0 var(--coral-900);
+      }
+
+      .mark svg { width: 40px; height: 40px; color: var(--coral-900); }
+
+      .code {
+        font-family: 'Unbounded', system-ui, sans-serif;
+        font-weight: 900;
+        font-size: clamp(48px, 12vw, 72px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--coral-900);
+      }
+
+      .title {
+        font-family: 'Unbounded', system-ui, sans-serif;
+        font-weight: 900;
+        font-size: clamp(20px, 5vw, 26px);
+        margin: 10px 0 0;
+        color: var(--coral-900);
+      }
+
+      .sub {
+        font-size: 14px;
+        color: var(--ink-soft);
+        line-height: 1.6;
+        margin: 12px 0 26px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 14px 26px;
+        border: 3px solid var(--coral-900);
+        background: var(--coral-600);
+        color: var(--cream);
+        font-family: 'Nunito', system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        box-shadow: 5px 5px 0 var(--coral-900);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 8px 8px 0 var(--coral-900);
+      }
+
+      .btn:active { transform: translateY(0); }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <span class="tape" aria-hidden="true"></span>
+
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 14 14" fill="currentColor">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M4.49.121a.75.75 0 0 1 1.148.636l.006 6.171q.008.06.008.121v5.944a1 1 0 1 1-2 0V10.4a6.5 6.5 0 0 1-.874-.055c-.698-.092-1.36-.305-2.149-.65a.75.75 0 0 1-.446-.611C-.019 7.098.23 5.358.964 3.848C1.7 2.337 2.896 1.116 4.491.12m8.316-.026a.75.75 0 0 0-.687.808l.258 3.193a2.02 2.02 0 0 1-1.26 2.036V.859a.75.75 0 0 0-1.5 0v5.273a2.02 2.02 0 0 1-1.261-2.036L8.614.903a.75.75 0 0 0-1.495-.12L6.86 3.974a3.52 3.52 0 0 0 2.505 3.657v5.36a1 1 0 1 0 2 0v-5.36a3.52 3.52 0 0 0 2.506-3.657L13.614.782a.75.75 0 0 0-.808-.687" />
+        </svg>
+      </div>
+
+      <p class="code">404</p>
+      <p class="title">even the fork couldn't find this one</p>
+      <p class="sub">that page isn't on the menu. it might've moved, or it was never real to begin with — a bit like your lunch plans before you got here.</p>
+
+      <a class="btn" href="/">back to forkit</a>
+    </div>
+  </body>
+</html>

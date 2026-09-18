@@ -4,7 +4,10 @@ import { useFlowStore } from '../stores/flow'
 import { usePointsStore } from '../stores/points'
 import { useStatsStore } from '../stores/stats'
 import { useBadgesStore } from '../stores/badges'
+import { useFavoritesStore } from '../stores/favorites'
+import { useBlocklistStore } from '../stores/blocklist'
 import { sfx } from '../utils/sfx'
+import Icon from './Icon.vue'
 import genres from '../data/genres.json'
 import cuisines from '../data/cuisines.json'
 import diets from '../data/diets.json'
@@ -13,15 +16,30 @@ const flow = useFlowStore()
 const points = usePointsStore()
 const stats = useStatsStore()
 const badges = useBadgesStore()
+const favorites = useFavoritesStore()
+const blocklist = useBlocklistStore()
+
+const isFav = computed(() => !!flow.currentDish && favorites.isFavorite(flow.currentDish.id))
+
+// Low-key on purpose — this matters a lot less often than saving a favorite,
+// so it lives as a plain text link with the other secondary actions rather
+// than a button up top. Blocking also moves you on immediately: there's no
+// reason to keep looking at a dish you just said never again to.
+function neverAgain() {
+  if (!flow.currentDish) return
+  blocklist.add(flow.currentDish)
+  sfx.nope()
+  flow.shuffle()
+}
 
 const SOURCES = { genre: genres, cuisine: cuisines, diet: diets }
 
 const FORKY_LINES = [
-  'this is the one. I can feel it in my tines.',
-  'excellent. bold. slightly unhinged. like you.',
-  'I would eat this. I am cutlery, but still.',
-  'lock it in before you change your mind.',
-  'objectively correct. do not argue with a fork.'
+  'I can feel it in my tines.',
+  'bold. slightly unhinged. like you.',
+  'I would eat this. I am cutlery.',
+  'lock it in. don’t overthink it.',
+  'do not argue with a fork.'
 ]
 
 const CELEBRATE = ['you ate that', 'chef’s kiss', 'certified good decision', 'a legend, frankly']
@@ -139,7 +157,27 @@ function keepIt() {
 
       <div class="card-head">
         <span class="verdict">the verdict</span>
-        <span class="note">no takebacks (there are takebacks)</span>
+        <div class="card-head-actions">
+          <button
+            class="icon-btn"
+            type="button"
+            :class="{ 'icon-btn--on': isFav }"
+            :aria-label="isFav ? 'remove from favorites' : 'save to favorites'"
+            :title="isFav ? 'saved — tap to unsave' : 'save this one for later'"
+            @click="favorites.toggle(flow.currentDish)"
+          >
+            <Icon :name="isFav ? 'heart' : 'heart-outline'" />
+          </button>
+          <button
+            class="icon-btn"
+            type="button"
+            :aria-label="shareState === 'copied' ? 'link copied' : shareState === 'unsupported' ? 'sharing not supported' : 'share the verdict'"
+            :title="shareState === 'copied' ? 'copied — go paste it' : shareState === 'unsupported' ? 'couldn’t share, sorry' : 'share the verdict'"
+            @click="shareResult"
+          >
+            <Icon :name="shareState === 'copied' ? 'check' : 'share'" />
+          </button>
+        </div>
       </div>
 
       <div class="dish">
@@ -149,7 +187,7 @@ function keepIt() {
         <p class="forky">“{{ forkyLine }}” <span class="forky-who">— Forky</span></p>
       </div>
 
-      <div class="locks">
+      <div v-if="chips.length" class="locks">
         <button
           v-for="chip in chips"
           :key="chip.key"
@@ -159,36 +197,28 @@ function keepIt() {
           :aria-pressed="chip.locked"
           @click="flow.toggleLock(chip.key)"
         >
-          <span aria-hidden="true">{{ chip.locked ? '🔒' : '🔓' }}</span>
+          <Icon :name="chip.locked ? 'lock-closed' : 'lock-open'" />
           {{ chip.label }}
           <span class="sr-only">{{ chip.locked ? '(locked)' : '(unlocked)' }}</span>
         </button>
-        <span v-if="chips.length" class="note">tap to lock before rerolling</span>
+        <span class="note">tap to lock before rerolling</span>
       </div>
 
       <div class="actions">
-        <button class="btn btn--ghost" type="button" @click="flow.shuffle">🔀 nope, again</button>
-        <button class="btn btn--primary" type="button" @click="keepIt">yes chef (+5) 🍴</button>
-      </div>
-
-      <div class="share-row">
-        <button class="btn btn--share" type="button" @click="shareResult">
-          <span aria-hidden="true">{{ shareState === 'copied' ? '✅' : '📤' }}</span>
-          {{ shareState === 'copied' ? 'copied — go paste it' : shareState === 'unsupported' ? "couldn't share, sorry" : 'share the verdict' }}
-        </button>
-        <a v-if="mapsUrl" class="btn btn--share" :href="mapsUrl" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">📍</span> find it near me
-        </a>
+        <button class="btn btn--ghost" type="button" @click="flow.shuffle"><Icon name="shuffle" /> nope, again</button>
+        <button class="btn btn--primary" type="button" @click="keepIt">yes chef (+5) <Icon name="fork" /></button>
       </div>
 
       <div class="links">
+        <a v-if="mapsUrl" class="link" :href="mapsUrl" target="_blank" rel="noopener noreferrer"><Icon name="pin" /> find it near me</a>
         <button class="link" type="button" @click="flow.backToPicking">edit the questions</button>
         <button class="link" type="button" @click="flow.goHome">start over</button>
+        <button class="link link--quiet" type="button" @click="neverAgain"><Icon name="block" /> never again</button>
       </div>
     </div>
 
     <div v-else class="empty">
-      <div class="empty-mark" aria-hidden="true">🍴</div>
+      <div class="empty-mark" aria-hidden="true"><Icon name="fork" /></div>
       <p class="empty-title">even we’re stumped</p>
       <p class="note">that combo leaves nothing on the table. loosen one?</p>
       <button class="btn btn--primary empty-btn" type="button" @click="flow.backToPicking">
@@ -282,6 +312,29 @@ function keepIt() {
   text-transform: uppercase;
   color: var(--coral-600);
 }
+
+.card-head-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.icon-btn:hover { border-color: var(--coral-600); transform: translateY(-1px); }
+.icon-btn--on { border-color: var(--coral-600); background: var(--pink-100); }
 
 .dish {
   display: flex;
@@ -404,37 +457,6 @@ function keepIt() {
 
 .btn--primary:hover { transform: translateY(-3px); }
 
-.share-row {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.btn--share {
-  flex: 1 1 160px;
-  padding: 11px 14px;
-  border: 2px solid var(--line);
-  background: var(--cream);
-  color: var(--ink-soft);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  box-shadow: none;
-  text-align: center;
-  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-}
-
-.btn--share:hover {
-  border-color: var(--coral-600);
-  color: var(--coral-800);
-  transform: translateY(-2px);
-}
-
 .links {
   margin-top: 14px;
   display: flex;
@@ -453,6 +475,16 @@ function keepIt() {
 }
 
 .link:hover { color: var(--coral-600); }
+
+/* Quieter than its neighbors on purpose — blocking a dish is a much rarer,
+   heavier action than the links next to it, so it shouldn't compete for
+   attention. No underline until you're actually about to use it. */
+.link--quiet {
+  text-decoration: none;
+  opacity: 0.55;
+}
+
+.link--quiet:hover { text-decoration: underline; opacity: 1; }
 
 .empty {
   flex: 1;
